@@ -30,11 +30,12 @@ autorestart = true
 startsecs = 1
 
 ; 配置文件管理程序
-[program:process_agent]
+[program:config_agent]
 command = python3 /python/config_agent.py --port 9529
 autostart = true
 autorestart = true
 startsecs = 1
+environment = TZ="Asia/Shanghai"
 
 ; 引入需要管理的程序配置文件
 [include]
