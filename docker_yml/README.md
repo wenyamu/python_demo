@@ -20,6 +20,15 @@ grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervi
 ### 配置 supervisor
 ```
 cat >> /etc/supervisor/supervisord.conf <<EOF
+[eventlistener:process_state]
+command = python3 /python/listener.py --port 9527
+events = PROCESS_STATE
+autostart = true
+buffer_size = 10
+autorestart = true
+startsecs = 1
+environment = TZ="Asia/Shanghai"
+
 # web管理界面
 [inet_http_server]
 port = 0.0.0.0:9001
@@ -28,7 +37,7 @@ password = admin
 
 # 引入需要管理的程序配置文件
 [include]
-files = /etc/supervisor/my_config/*.conf
+files = /etc/supervisor/conf.d/*.ini
 EOF
 ```
 
@@ -96,8 +105,8 @@ EOF
 
 ### 配置子程序配置项
 ```
-mkdir -p /etc/supervisor/my_config && \
-cat > /etc/supervisor/my_config/time_app.conf <<EOF
+mkdir -p /etc/supervisor/conf.d && \
+cat > /etc/supervisor/conf.d/time_app.conf <<EOF
 [program:1-time_app]
 ;标准推荐范围为 0-999 ‌默认值‌：‌999‌ ‌规则‌：‌数值越小，优先级越高，越先启动‌。
 ; priority=11
@@ -122,15 +131,6 @@ environment=TZ="Asia/Shanghai"  # 单独给进程设上海时区，只修改此�
 ;日志目录必须事先存在，不然会出错
 ;stdout_logfile = /tmp/time_app_out.log
 ;stderr_logfile = /tmp/time_app_err.log
-
-;事件监听器
-[eventlistener:2-state_broadcaster]
-command=python3 /etc/supervisor/listener.py
-events=PROCESS_STATE
-buffer_size=10
-; 监听器挂掉后自动重启
-autorestart=true
-startsecs=1
 EOF
 ```
 
