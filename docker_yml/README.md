@@ -20,6 +20,7 @@ grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervi
 ### 配置 supervisor
 ```
 cat >> /etc/supervisor/supervisord.conf <<EOF
+; 进程状态监听器
 [eventlistener:process_state]
 command = python3 /python/listener.py --port 9527
 events = PROCESS_STATE
@@ -29,15 +30,19 @@ autorestart = true
 startsecs = 1
 environment = TZ="Asia/Shanghai"
 
-# web管理界面
+; 配置文件管理程序
+[program:agent]
+command = python3 /python/config_agent.py --port 9529
+
+; web管理界面
 [inet_http_server]
 port = 0.0.0.0:9001
 username = admin
 password = admin
 
-# 引入需要管理的程序配置文件
+; 引入需要管理的程序配置文件
 [include]
-files = /etc/supervisor/conf.d/*.ini
+files = /etc/supervisor/conf.d/*.ini /etc/supervisor/conf.d/*.conf
 EOF
 ```
 
