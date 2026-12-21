@@ -47,7 +47,7 @@ EOF
 ### 配置子程序配置项
 ```
 mkdir -p /python/conf.d && \
-cat > /python/conf.d/test.conf <<EOF
+cat > /python/conf.d/test.ini <<EOF
 [program:test]
 command = tail -f /dev/null
 EOF
