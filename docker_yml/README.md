@@ -12,7 +12,11 @@ docker exec -it supervisortest bash
 ```
 python3 -m pip install supervisor websockets && \
 mkdir -p /etc/supervisor && \
-echo_supervisord_conf > /etc/supervisor/supervisord.conf && \
+echo_supervisord_conf > /etc/supervisor/supervisord.conf
+```
+
+### 过滤配置文件的注释（可选项）
+```
 cp /etc/supervisor/supervisord.conf /etc/supervisor/supervisord.conf.bak && \
 grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervisor/supervisord.conf
 ```
