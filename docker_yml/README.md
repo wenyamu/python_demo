@@ -20,6 +20,16 @@ grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervi
 ### 配置 supervisor
 ```
 cat >> /etc/supervisor/supervisord.conf <<EOF
+; 引入需要管理的程序配置文件
+[include]
+files = /python/conf.d/*.ini /python/conf.d/*.conf
+EOF
+```
+
+### 配置子程序配置项
+```
+mkdir -p /python/conf.d && \
+cat > /python/conf.d/default.ini <<EOF
 ; 进程状态监听器配合websockets
 [eventlistener:process_state]
 command = python3 /python/process_state.py --port 9527
@@ -37,19 +47,6 @@ autostart = true
 autorestart = true
 startsecs = 1
 environment = TZ="Asia/Shanghai"
-
-; 引入需要管理的程序配置文件
-[include]
-files = /python/conf.d/*.ini /python/conf.d/*.conf
-EOF
-```
-
-### 配置子程序配置项
-```
-mkdir -p /python/conf.d && \
-cat > /python/conf.d/test.ini <<EOF
-[program:test]
-command = tail -f /dev/null
 EOF
 ```
 
