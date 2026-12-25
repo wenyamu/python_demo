@@ -16,10 +16,9 @@ COPY supervisord.conf /etc/supervisor/supervisord.conf
 COPY conf.d/ /pythonapp/conf.d/
 
 # 6. 复制程序文件
-COPY config_agent.py /pythonapp/config_agent.py
-COPY process_state.py /pythonapp/process_state.py
+COPY *.py /pythonapp/
 
-# 7. 【最关键的一步】设置容器启动命令
-# -n 表示 nodaemon (前台运行)，-c 指定主配置文件路径
-# 这样 supervisor 就会作为 PID 1 运行，容器不会退出
+# 7. 设置容器启动命令
+# -n 表示 nodaemon (前台运行)，这样 supervisor 就会作为 PID 1 运行，容器不会退出
+# -c 指定主配置文件路径
 CMD ["/usr/local/bin/supervisord", "-n", "-c", "/etc/supervisor/supervisord.conf"]
