@@ -29,17 +29,17 @@ grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervi
 cat >> /etc/supervisor/supervisord.conf <<EOF
 ; 引入需要管理的程序配置文件
 [include]
-files = /python/conf.d/*.ini /python/conf.d/*.conf
+files = /pythonapp/conf.d/*.ini /pythonapp/conf.d/*.conf
 EOF
 ```
 
 ### 配置子程序配置项
 ```
-mkdir -p /python/conf.d && \
-cat > /python/conf.d/default.ini <<EOF
+mkdir -p /pythonapp/conf.d && \
+cat > /pythonapp/conf.d/default.ini <<EOF
 ; 进程状态监听器配合websockets
 [eventlistener:process_state]
-command = python3 /python/process_state.py --port 9527
+command = python3 /pythonapp/process_state.py --port 9527
 events = PROCESS_STATE
 autostart = true
 buffer_size = 10
@@ -49,7 +49,7 @@ environment = TZ="Asia/Shanghai"
 
 ; 配置文件管理程序
 [program:config_agent]
-command = python3 /python/config_agent.py --port 9529
+command = python3 /pythonapp/config_agent.py --port 9529
 autostart = true
 autorestart = true
 startsecs = 1
