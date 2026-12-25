@@ -1,5 +1,5 @@
 # 1. 选择基础镜像
-FROM python:3.11-slim
+FROM python:alpine
 
 # 2. 设置北京时间
 ENV TZ=Asia/Shanghai
