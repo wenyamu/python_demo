@@ -1,7 +1,7 @@
 ## 省流版
 > 容器运行后，直接可以在web端在线管理程序
 
-### 安装 docker 容器
+### 创建 docker 容器
 ```
 docker compose -f python.yml up -d
 ```
@@ -10,6 +10,7 @@ docker compose -f python.yml up -d
 ```
 docker exec -it supervisortest sh
 ```
+
 ## 下面是详细讲解
 
 ### 安装 supervisor
