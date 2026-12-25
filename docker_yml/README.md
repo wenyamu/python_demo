@@ -7,7 +7,7 @@ docker compose -f python.yml up -d
 
 ### 进入容器
 ```
-docker exec -it supervisortest bash
+docker exec -it supervisortest sh
 ```
 ## 下面是详细讲解
 
