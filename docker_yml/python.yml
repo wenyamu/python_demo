@@ -2,12 +2,13 @@ services:
   app:
     # 创建镜像
     build:
-      context: ./df      # dockerfile 文件所在的目录
+      context: ./df          # dockerfile 文件所在的目录
       dockerfile: dockerfile # 指定具体的 dockerfile 文件名
     # 本地无镜像则自动创建
     image: supervisorapp:v1
     # 不要尝试去远程仓库拉取镜像‌，而是直接检查本地是否需要构建镜像
     pull_policy: build
+    # 容器主机名
     hostname: supervisorhost
     # 容器名称
     container_name: supervisortest
