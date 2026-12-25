@@ -11,7 +11,7 @@ docker compose -f python.yml up -d
 docker exec -it supervisortest sh
 ```
 
-## 下面是详细讲解
+## 下面是详细讲解（当你想自创建容器时的操作步骤）
 
 ### 安装 supervisor
 ```
@@ -20,7 +20,7 @@ mkdir -p /etc/supervisor && \
 echo_supervisord_conf > /etc/supervisor/supervisord.conf
 ```
 
-### 过滤配置文件的注释（可选项）
+### 过滤配置文件的注释（可选项，过滤代码只支持 debian 系统）
 ```
 cp /etc/supervisor/supervisord.conf /etc/supervisor/supervisord.conf.bak && \
 grep -Ev '^\s*[;#]' /etc/supervisor/supervisord.conf.bak | cat -s > /etc/supervisor/supervisord.conf
