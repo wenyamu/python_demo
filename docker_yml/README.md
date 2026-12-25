@@ -1,3 +1,5 @@
+## 省流版
+
 ### 安装 docker 容器
 ```
 docker compose -f python.yml up -d
@@ -7,6 +9,7 @@ docker compose -f python.yml up -d
 ```
 docker exec -it supervisortest bash
 ```
+## 下面是详细讲解
 
 ### 安装 supervisor
 ```
