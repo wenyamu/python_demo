@@ -12,17 +12,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 4. 复制你的 supervisord 主配置文件
 COPY supervisord.conf /etc/supervisor/supervisord.conf
 
-# 5. 创建子配置文件存放目录
-RUN mkdir -p /pythonapp/conf.d
-
-# 6. 复制各个程序的具体配置文件 (例如 nginx.ini, app.ini 等)
+# 5. 复制各个程序的具体配置文件 (例如 nginx.ini, app.ini 等)
 COPY conf.d/ /pythonapp/conf.d/
 
-# 7. 复制程序文件
+# 6. 复制程序文件
 COPY config_agent.py /pythonapp/config_agent.py
 COPY process_state.py /pythonapp/process_state.py
 
-# 8. 【最关键的一步】设置容器启动命令
+# 7. 【最关键的一步】设置容器启动命令
 # -n 表示 nodaemon (前台运行)，-c 指定主配置文件路径
 # 这样 supervisor 就会作为 PID 1 运行，容器不会退出
 CMD ["/usr/local/bin/supervisord", "-n", "-c", "/etc/supervisor/supervisord.conf"]
